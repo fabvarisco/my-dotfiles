@@ -54,6 +54,12 @@
       url = "https://github.com/0xc000022070/zen-browser-flake/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Private; path checkout so nixos-rebuild does not need a GitHub token.
+    byancasay = {
+      url = "path:/home/fabvarisco/Developer/rust-byanca-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:  import ./outputs.nix inputs;

@@ -51,6 +51,7 @@
 
   home.file.".config/hypr/hypridle.conf".source = ../config/hyprland/hypridle.conf;
   home.file.".config/hypr/hyprlock.conf".source = ../config/hyprland/hyprlock.conf;
+  home.file.".config/hypr/xdph.conf".source = ../config/hyprland/xdph.conf;
 
   home.file.".config/hypr/gpu-screen.sh" = {
     source = ../config/hyprland/gpu-screen.sh;

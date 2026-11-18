@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
 
@@ -18,5 +18,6 @@
     code-cursor
     f3d
     (callPackage ./grok-bot.nix { })
+    inputs.byancasay.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
