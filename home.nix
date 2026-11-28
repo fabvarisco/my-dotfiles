@@ -32,6 +32,24 @@ let
       cp -a "$file" "$dest"
     done
   '';
+
+  # Private GitHub repo, so build from the local checkout.
+  byancasay = pkgs.rustPlatform.buildRustPackage {
+    pname = "byancasay";
+    version = "0.3.0";
+    src = pkgs.lib.cleanSourceWith {
+      src = /home/fabvarisco/Developer/rust-byanca-cli;
+      filter = path: _type:
+        let base = baseNameOf path; in
+        !(builtins.elem base [ "target" "result" "tools" "docs" ".github" ".git" ]);
+    };
+    cargoLock.lockFile = /home/fabvarisco/Developer/rust-byanca-cli/Cargo.lock;
+    meta = {
+      description = "cowsay, but it's Byanca: a cyberpunk neko for your terminal";
+      license = pkgs.lib.licenses.mit;
+      mainProgram = "byancasay";
+    };
+  };
 in
 {
   imports = [ ./godot.nix ];
@@ -43,7 +61,7 @@ in
   home.homeDirectory = "/home/fabvarisco";
 
   # Do not change this. It selects the Home Manager state version.
-  home.stateVersion = "24.11"; 
+  home.stateVersion = "24.11";
 
   # -------------------------------------------------------------------
   # 2. NIXPKGS
@@ -83,21 +101,24 @@ in
     # Editors
     code-cursor
     cursor-cli
+    claude-code
     zen-browser
     # Languages
     nodejs_22
     rustc
     cargo
-    
+    steam
+
     # Gamedev
     godot_4_7
 
     # Terminal tools
+    byancasay
     fastfetch
     git
     gh
     kitty
-
+    btop
     # Flat icons for Thunar. Tela-grey-dark is the monochrome dark variant.
     tela-icon-theme
 
