@@ -38,7 +38,7 @@ radius_top_right = 0
 concave_edge_corners = false
 shadow = false
 thickness = 32
-background_opacity = 1.0
+background_opacity = 0.9
 compositor_blur = false
 capsule = false
 # 0 keeps workspace pills square. Blank would use a fully rounded pill.

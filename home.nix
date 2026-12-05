@@ -102,15 +102,38 @@ in
     code-cursor
     cursor-cli
     claude-code
+    codex
+
+    # Browser
     zen-browser
+
     # Languages
     nodejs_22
     rustc
     cargo
     steam
 
-    # Gamedev
+    # Gamedev. Both ship the same share/icons/godot.*; keep Godot 4's icons.
+    # Godot 3 is X11/GLX-only: point it at Nix Mesa or Xwayland fails to init GLAD.
     godot_4_7
+    (symlinkJoin {
+      name = "godot3";
+      paths = [ godot3 ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        rm -rf "$out/share/icons"
+        rm -f "$out/bin/godot3"
+        makeWrapper ${godot3}/bin/godot3 "$out/bin/godot3" \
+          --prefix LD_LIBRARY_PATH : "${mesa}/lib" \
+          --set LIBGL_DRIVERS_PATH "${mesa}/lib/dri" \
+          --set __EGL_VENDOR_LIBRARY_FILENAMES "${mesa}/share/glvnd/egl_vendor.d/50_mesa.json"
+        for f in "$out/share/applications"/*.desktop; do
+          cp --remove-destination "$(readlink -f "$f")" "$f"
+          chmod u+w "$f"
+          ${gnused}/bin/sed -i "s|^Exec=.*|Exec=$out/bin/godot3 %f|" "$f"
+        done
+      '';
+    })
 
     # Terminal tools
     byancasay
@@ -331,9 +354,10 @@ in
       }
     '';
     # `home-manager switch` looks up <home-manager/...> on NIX_PATH.
-    # Fedora's Nix only registers nixpkgs. This appends the matching source.
+    # Fedora's Nix only registers nixpkgs. Keep this pin on the same
+    # release as flake:nixpkgs (currently 27.05) to silence the mismatch check.
     "nix/nix.conf".text = ''
-      extra-nix-path = home-manager=flake:github:nix-community/home-manager/2cd3234928f60bbff695a7ee56115ef7799c47cd
+      extra-nix-path = home-manager=flake:github:nix-community/home-manager/782454e2b534532bf0dfbd23227cd9c98a7a7f28
     '';
   };
 
