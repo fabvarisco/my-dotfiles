@@ -3,7 +3,7 @@
 Fedora Sway session, with packages and configuration managed by Home Manager. The graphical session compositor is SwayFX from Nix. Noctalia draws the bar, the wallpaper, and the panel launcher. Vicinae is the application launcher and clipboard history.
 
 # Printscreen
-![Alt text](./printscreen/screenshot_20261204_233133-annotated.png)
+![Fedora print](./printscreen/screenshot_20261204_233133-annotated.png)
 
 Tested on Fedora 44 Sway with SDDM.
 
