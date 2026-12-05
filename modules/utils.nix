@@ -35,6 +35,7 @@ in
     vlc
     cava
     cmatrix
+    tty-clock
     tenki
     krabby
     teamspeak6-wayland

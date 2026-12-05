@@ -14,62 +14,67 @@ local mainMod = "SUPER"
 ---- MONITORS ----
 ------------------
 
--- hyprmon still writes hyprlang lines to monitors.conf (Super+D).
-local function trim(value)
-    return (value:gsub("^%s+", ""):gsub("%s+$", ""))
-end
-
-local function split_csv(value)
-    local parts = {}
-    local start = 1
-    while true do
-        local comma = string.find(value, ",", start, true)
-        if not comma then
-            parts[#parts + 1] = trim(string.sub(value, start))
-            break
-        end
-        parts[#parts + 1] = trim(string.sub(value, start, comma - 1))
-        start = comma + 1
-    end
-    return parts
-end
-
-local function load_monitors(path)
-    local file = io.open(path, "r")
-    if not file then
-        return false
+-- HyprMon (Super+D) writes ~/.config/hypr/hyprmon.lua and expects this require.
+-- HM owns hyprland.lua, so hyprmon can't inject it — keep the include here.
+local hyprmon_ok = pcall(require, "hyprmon")
+if not hyprmon_ok then
+    -- Legacy fallback if hyprmon.lua is missing (first boot / fresh machine).
+    local function trim(value)
+        return (value:gsub("^%s+", ""):gsub("%s+$", ""))
     end
 
-    local loaded = false
-    for line in file:lines() do
-        local body = line:match("^%s*monitor%s*=%s*(.*)$")
-        if body and body ~= "" then
-            local fields = split_csv(body)
-            local spec = { output = fields[1] or "" }
-            local mode = fields[2]
-            if mode == "disable" or mode == "disabled" then
-                spec.disabled = true
-            else
-                if mode and mode ~= "" then spec.mode = mode end
-                if fields[3] and fields[3] ~= "" then spec.position = fields[3] end
-                if fields[4] and fields[4] ~= "" then
-                    spec.scale = tonumber(fields[4]) or fields[4]
-                end
-                if fields[5] and fields[5] ~= "" then spec.transform = tonumber(fields[5]) end
-                if fields[6] and fields[6] ~= "" then spec.vrr = tonumber(fields[6]) end
+    local function split_csv(value)
+        local parts = {}
+        local start = 1
+        while true do
+            local comma = string.find(value, ",", start, true)
+            if not comma then
+                parts[#parts + 1] = trim(string.sub(value, start))
+                break
             end
-            hl.monitor(spec)
-            loaded = true
+            parts[#parts + 1] = trim(string.sub(value, start, comma - 1))
+            start = comma + 1
         end
+        return parts
     end
 
-    file:close()
-    return loaded
-end
+    local function load_monitors(path)
+        local file = io.open(path, "r")
+        if not file then
+            return false
+        end
 
-if not load_monitors(home .. "/.config/hypr/monitors.conf") then
-    hl.monitor({ output = "desc:Dell Inc. DELL P3425WE", mode = "3440x1440@100", position = "0x0", scale = 1 })
-    hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+        local loaded = false
+        for line in file:lines() do
+            local body = line:match("^%s*monitor%s*=%s*(.*)$")
+            if body and body ~= "" then
+                local fields = split_csv(body)
+                local spec = { output = fields[1] or "" }
+                local mode = fields[2]
+                if mode == "disable" or mode == "disabled" then
+                    spec.disabled = true
+                else
+                    if mode and mode ~= "" then spec.mode = mode end
+                    if fields[3] and fields[3] ~= "" then spec.position = fields[3] end
+                    if fields[4] and fields[4] ~= "" then
+                        spec.scale = tonumber(fields[4]) or fields[4]
+                    end
+                    if fields[5] and fields[5] ~= "" then spec.transform = tonumber(fields[5]) end
+                    if fields[6] and fields[6] ~= "" then spec.vrr = tonumber(fields[6]) end
+                end
+                hl.monitor(spec)
+                loaded = true
+            end
+        end
+
+        file:close()
+        return loaded
+    end
+
+    if not load_monitors(home .. "/.config/hypr/monitors.conf") then
+        hl.monitor({ output = "desc:Dell Inc. DELL P3425WE", mode = "3440x1440@100", position = "0x0", scale = 1 })
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+    end
 end
 
 -------------------

@@ -15,6 +15,7 @@
     kitty
     starship
     godotPackages_4_7.godot
+    godot3
     code-cursor
     f3d
     (callPackage ./grok-bot.nix { })

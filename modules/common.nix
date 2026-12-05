@@ -6,6 +6,7 @@
     ./gaming.nix
     ./utils.nix
     ./fonts.nix
+    ./hyprmon.nix
     ../users/default.nix
   ];
 
