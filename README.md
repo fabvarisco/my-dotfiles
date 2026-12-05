@@ -2,6 +2,9 @@
 
 Flake for this machine: Hyprland, Noctalia, Vicinae, and SilentSDDM. The only configuration is `beelink-hypr`, user `fabvarisco`.
 
+## Printscreen
+![NixOs Print](./printscreen/nixos-setup.png)
+
 [hosts/beelink/hardware-configuration.nix](hosts/beelink/hardware-configuration.nix) points at the disks of this install. On another disk, generate a new one and replace that file before installing.
 
 ## Clean install
