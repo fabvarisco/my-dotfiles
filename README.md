@@ -14,6 +14,8 @@ git clone -b windows/glazewm-yasb https://github.com/fabvarisco/my-dotfiles
 
 `fedora/sway` — Fedora Sway session managed by Home Manager. SwayFX is the compositor, Noctalia draws the bar, and Vicinae is the launcher. Tested on Fedora 44.
 
+![Alt text](./printscreen/screenshot_20261204_233133-annotated.png)
+
 ```sh
 git clone -b fedora/sway https://github.com/fabvarisco/my-dotfiles
 ```
