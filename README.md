@@ -24,6 +24,8 @@ git clone -b fedora/sway https://github.com/fabvarisco/my-dotfiles
 
 `nixos/hyprland` — NixOS flake for the Beelink machine: Hyprland, Noctalia, Vicinae, and SilentSDDM. Configuration `beelink-hypr`, user `fabvarisco`.
 
+![fedora-print](https://github.com/fabvarisco/my-dotfiles/blob/nixos/hyprland/printscreen/nixos-setup.png)
+
 ```sh
 git clone -b nixos/hyprland https://github.com/fabvarisco/my-dotfiles
 ```
